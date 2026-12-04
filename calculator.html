@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>MYP Math — Grade Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="MYP Math Grade Studio home">
+      <span class="brand-mark">∑</span>
+      <span>MYP Math <span class="brand-light">/ Grade Studio</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="live-indicator"><i></i> Live calculator</span>
+      <button class="icon-button" id="resetButton" title="Reset calculator" aria-label="Reset calculator">↺</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">ACADEMIC PERFORMANCE</p>
+        <h1>Your progress,<br><span>beautifully measured.</span></h1>
+        <p class="intro-copy">A live MYP assessment model with criterion-level analysis, statistical insights and a calibrated percentage estimate.</p>
+      </div>
+      <div class="intro-chip"><span class="chip-icon">✳</span><span> MYP 4 · Mathematics</span></div>
+    </section>
+
+    <section class="hero-grid">
+      <article class="grade-card glass-card">
+        <div class="card-topline">
+          <span class="eyebrow">ESTIMATED OVERALL GRADE</span>
+          <span class="estimate-tag"><i></i> Live estimate</span>
+        </div>
+        <div class="grade-number" id="estimatedGrade">95.13<span>%</span></div>
+        <div class="grade-subline"><span id="gradeChange" class="positive">+3.125 pp</span><span class="muted">from your baseline</span></div>
+        <div class="grade-track"><div id="gradeTrackFill"></div></div>
+        <div class="grade-foot">
+          <div><span class="muted">Previous overall</span><strong id="baselineSummary">92.00%</strong></div>
+          <div><span class="muted">Mean criterion change</span><strong id="meanChangeSummary">+0.2500</strong></div>
+          <div><span class="muted">Sensitivity</span><strong id="sensitivitySummary">100%</strong></div>
+        </div>
+      </article>
+      <article class="total-card glass-card">
+        <div class="card-topline"><span class="eyebrow">ROUNDED MYP TOTAL</span><span class="subtle-icon">◫</span></div>
+        <div class="total-number"><span id="mypTotal">22</span><small>/ 32</small></div>
+        <p class="muted small">Floor of each current criterion average.</p>
+        <div class="total-bars" id="totalBars">
+          <div><span>A</span><i><b style="width:75%"></b></i><strong>6</strong></div>
+          <div><span>B</span><i><b style="width:62.5%"></b></i><strong>5</strong></div>
+          <div><span>C</span><i><b style="width:75%"></b></i><strong>6</strong></div>
+          <div><span>D</span><i><b style="width:62.5%"></b></i><strong>5</strong></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="workspace-grid">
+      <article class="panel controls-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">MODEL SETTINGS</p><h2>Calibration</h2></div>
+          <span class="heading-icon">⌘</span>
+        </div>
+        <label class="field-label" for="baselineInput">Previous overall grade <span class="field-unit">%</span></label>
+        <div class="number-field"><input id="baselineInput" type="number" min="0" max="100" step="0.1" value="92"><span>%</span></div>
+        <div class="setting-divider"></div>
+        <div class="slider-heading"><label class="field-label" for="sensitivityInput">Calibration sensitivity</label><strong id="sensitivityValue">100%</strong></div>
+        <input class="range-input" id="sensitivityInput" type="range" min="0" max="150" step="5" value="100">
+        <div class="range-labels"><span>0% · No effect</span><span>150% · 1.5× effect</span></div>
+        <div class="sensitivity-note"><span class="note-symbol">ⓘ</span><span><b id="sensitivityDescription">Full calculated effect.</b> Sensitivity scales the percentage-point adjustment, not the assessment marks.</span></div>
+      </article>
+
+      <article class="panel model-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">HOW IT WORKS</p><h2>The model</h2></div>
+          <span class="heading-icon">ƒx</span>
+        </div>
+        <div class="formula-box">
+          <span class="formula-label">ESTIMATED GRADE</span>
+          <div>Baseline + <span>(Mean change ÷ 8) × Sensitivity</span></div>
+        </div>
+        <div class="model-points">
+          <div><span class="point-number">01</span><p>Every assessment has equal weight <b>within its criterion.</b></p></div>
+          <div><span class="point-number">02</span><p>The four criterion changes are then averaged <b>equally.</b></p></div>
+          <div><span class="point-number">03</span><p>The final percentage is clamped between <b>0% and 100%.</b></p></div>
+        </div>
+        <p class="disclaimer">This is a heuristic calibration model, not an official IB MYP conversion formula.</p>
+      </article>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading section-heading-wide">
+        <div><p class="eyebrow">ASSESSMENT INPUTS</p><h2>Criterion workspace</h2><p class="section-subtitle">Edit any mark, add an assessment or remove one. All calculations update instantly.</p></div>
+        <span class="count-pill" id="assessmentCount">14 assessments</span>
+      </div>
+      <div class="criteria-grid" id="criteriaGrid"></div>
+    </section>
+
+    <section class="section-block analytics-section">
+      <div class="section-heading section-heading-wide">
+        <div><p class="eyebrow">PERFORMANCE INTELLIGENCE</p><h2>Statistical overview</h2><p class="section-subtitle">A deeper view of the patterns behind your marks.</p></div>
+        <span class="analytics-badge">LIVE ANALYTICS</span>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="chart-grid">
+        <article class="chart-card wide-chart">
+          <div class="chart-heading"><div><h3>Criterion trajectory</h3><p>Previous and current average · MYP scale 0–8</p></div><span class="chart-legend"><i class="legend-old"></i> Previous <i class="legend-new"></i> Current</span></div>
+          <canvas id="trajectoryChart" height="250" aria-label="Line graph comparing previous and current criterion averages"></canvas>
+        </article>
+        <article class="chart-card">
+          <div class="chart-heading"><div><h3>Average by criterion</h3><p>Side-by-side comparison</p></div></div>
+          <canvas id="averageChart" height="250" aria-label="Bar chart of criterion averages"></canvas>
+        </article>
+        <article class="chart-card">
+          <div class="chart-heading"><div><h3>Assessment distribution</h3><p>Frequency of current MYP levels</p></div></div>
+          <canvas id="distributionChart" height="250" aria-label="Histogram of assessment marks"></canvas>
+        </article>
+        <article class="chart-card">
+          <div class="chart-heading"><div><h3>Criterion change</h3><p>Current average minus previous average</p></div></div>
+          <canvas id="changeChart" height="250" aria-label="Bar chart of criterion changes"></canvas>
+        </article>
+        <article class="chart-card">
+          <div class="chart-heading"><div><h3>Consistency profile</h3><p>Population standard deviation by criterion</p></div></div>
+          <canvas id="consistencyChart" height="250" aria-label="Bar chart of standard deviation by criterion"></canvas>
+        </article>
+      </div>
+      <article class="panel data-panel">
+        <div class="section-heading"><div><p class="eyebrow">DESCRIPTIVE STATISTICS</p><h2>Assessment dataset</h2></div><span class="count-pill">N = <span id="datasetN">14</span></span></div>
+        <div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>Measure</th><th>All assessments</th><th>Previous dataset</th></tr></thead><tbody id="datasetStats"></tbody></table></div>
+        <div class="table-note">Population variance and standard deviation are used (divide by N). Quartiles use the median-of-halves method.</div>
+      </article>
+      <article class="panel data-panel">
+        <div class="section-heading"><div><p class="eyebrow">CRITERION BREAKDOWN</p><h2>Statistical detail</h2></div><span class="count-pill">A · B · C · D</span></div>
+        <div class="stat-table-wrap"><table class="stat-table criterion-table"><thead><tr><th>Measure</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody id="criterionStats"></tbody></table></div>
+      </article>
+    </section>
+
+    <section class="section-block calculation-section">
+      <button class="disclosure-button" id="calculationToggle" aria-expanded="false"><span><span class="eyebrow">TRANSPARENCY</span><b>Show calculation breakdown</b></span><span class="chevron">⌄</span></button>
+      <div class="calculation-content" id="calculationContent" hidden>
+        <div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>Criterion</th><th>Previous avg.</th><th>Current avg.</th><th>Change</th><th>Floor</th></tr></thead><tbody id="calculationRows"></tbody></table></div>
+        <div class="equation-result" id="equationResult"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>GRADE STUDIO <span class="footer-dot">·</span> MYP MATHEMATICS</span>
+      <button id="footerReset" class="text-button">Reset all data ↺</button>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status">Calculator restored to original values.</div>
+  <dialog id="resetDialog" class="reset-dialog">
+    <div class="dialog-icon">↺</div><h2>Reset calculator?</h2><p>This restores your original baseline, sensitivity and all assessment marks.</p>
+    <div class="dialog-actions"><button class="secondary-button" id="cancelReset">Cancel</button><button class="primary-button" id="confirmReset">Reset calculator</button></div>
+  </dialog>
+</body>
+</html>
